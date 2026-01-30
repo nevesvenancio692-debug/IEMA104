@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>IEMA | Segurança do Trabalho</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>IEMA – Segurança do Trabalho</h1>
+  <nav id="menu" class="hidden">
+    <button onclick="showScreen('painel')">Painel</button>
+    <button onclick="showScreen('votacao')">Votação</button>
+    <button onclick="showScreen('filmeSemana')">Filme da Semana</button>
+    <button onclick="showScreen('calendario')">Calendário</button>
+    <button onclick="showScreen('usuarios')" id="btnUsuarios">Usuários</button>
+    <button onclick="logout()">Sair</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- LOGIN -->
+<section id="login" class="screen">
+  <h2>Login</h2>
+  <input id="loginEmail" placeholder="E-mail">
+  <input id="loginSenha" type="password" placeholder="Senha">
+  <button onclick="login()">Entrar</button>
+  <p onclick="showScreen('cadastro')">Criar conta</p>
+</section>
+
+<!-- CADASTRO -->
+<section id="cadastro" class="screen hidden">
+  <h2>Cadastro</h2>
+  <select id="tipoUsuario">
+    <option value="gestor">Gestor</option>
+    <option value="participante">Participante</option>
+  </select>
+  <input id="codigo" placeholder="Código">
+  <input id="email" placeholder="E-mail">
+  <input id="senha" type="password" placeholder="Senha">
+  <button onclick="cadastrar()">Cadastrar</button>
+</section>
+
+<!-- PAINEL -->
+<section id="painel" class="screen hidden">
+  <h2>Painel do Gestor</h2>
+  <input id="codigoTurma" placeholder="Código da Turma">
+  <button onclick="criarTurma()">Criar Código</button>
+</section>
+
+<!-- VOTAÇÃO -->
+<section id="votacao" class="screen hidden">
+  <h2>Votação de Filmes</h2>
+  <div id="listaFilmes"></div>
+</section>
+
+<!-- FILME DA SEMANA -->
+<section id="filmeSemana" class="screen hidden">
+  <h2>🎬 Filme da Semana</h2>
+  <div id="filmeSelecionado"></div>
+  <div id="comentariosFilme"></div>
+</section>
+
+<!-- CALENDÁRIO -->
+<section id="calendario" class="screen hidden">
+  <h2>📅 Calendário</h2>
+  <div id="calendarioGrid"></div>
+</section>
+
+<!-- USUÁRIOS -->
+<section id="usuarios" class="screen hidden">
+  <h2>Usuários Cadastrados</h2>
+  <ul id="listaUsuarios"></ul>
+</section>
+
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
